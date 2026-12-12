@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowDown, ArrowUpRight, Github, Linkedin, Instagram, Menu, X,
-  Code2, Server, Database, Wrench
+  Code2, Server, Database, Wrench, Download
 } from 'lucide-react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -25,7 +25,6 @@ const projects = [
     type: 'Creative web experience',
     description: 'A visual discovery experience for wallpapers and creative inspiration.',
     stack: 'React · Vite · APIs',
-    image: '/web-top%20logo.png',
     mark: 'VW',
     github: 'https://github.com/ashishbhor/VisualWall',
   },
@@ -58,7 +57,6 @@ const projects = [
     type: 'Web concept',
     description: 'A hotel booking experience focused on a clear, welcoming user journey.',
     stack: 'HTML · CSS · JavaScript',
-    image: '/hotelbooking-logo.jpg',
     mark: 'GH',
     github: 'https://github.com/ashishbhor',
   },
@@ -67,7 +65,6 @@ const projects = [
     type: 'Mobile application',
     description: 'A digital wellbeing app designed to help people take control of endless scrolling.',
     stack: 'React Native · TypeScript · Firebase',
-    image: '/main.jpg',
     mark: 'DB',
     github: 'https://github.com/ashishbhor/Doombreak-app',
   },
@@ -76,7 +73,6 @@ const projects = [
     type: 'Android application',
     description: 'An educational Android app supporting sign-language learning.',
     stack: 'Android · Java',
-    image: '/sign-lang%20logo.jpg',
     mark: 'SL',
     github: 'https://github.com/ashishbhor',
   },
@@ -85,7 +81,6 @@ const projects = [
     type: 'Android application',
     description: 'A puzzle-based application built to make mathematical practice interactive.',
     stack: 'Kotlin · Android Studio',
-    image: '/mathsp-logo.png',
     mark: 'MP',
     github: 'https://github.com/ashishbhor/MathaPuzzles-app',
   },
@@ -94,7 +89,6 @@ const projects = [
     type: 'Android application',
     description: 'A feature-rich calculator project built for everyday calculations.',
     stack: 'Android · Java',
-    image: '/advancedcal%20logo.jpg',
     mark: 'AC',
     github: 'https://github.com/ashishbhor/Advance-Calculator',
   },
@@ -103,7 +97,6 @@ const projects = [
     type: 'Android application',
     description: 'A quiz application for creating and practicing question sets.',
     stack: 'Android · Java',
-    image: '/quiz-maker%20logo.jpg',
     mark: 'QM',
     github: 'https://github.com/ashishbhor/Quize-Maker---tracker',
   },
@@ -112,7 +105,6 @@ const projects = [
     type: 'Frontend project',
     description: 'A responsive form experience with client-side validation.',
     stack: 'HTML · CSS · JavaScript',
-    image: '/validation-IMG1.jpg',
     mark: 'FV',
     github: 'https://github.com/ashishbhor',
     live: 'https://uservalidationvb.netlify.app/',
@@ -210,9 +202,7 @@ function App() {
             {projects.map((project, index) => (
               <article className="project-card reveal" key={project.title}>
                 <a className="project-visual" href={project.github} target="_blank" rel="noreferrer" aria-label={`View ${project.title} on GitHub`}>
-                  {project.image
-                    ? <img src={project.image} alt={project.title} loading="lazy" />
-                    : <div className="project-placeholder"><span>{project.mark}</span><small>SELECTED PROJECT · 0{index + 1}</small></div>}
+                  <div className="project-placeholder"><span>{project.mark}</span><small>SELECTED PROJECT · {String(index + 1).padStart(2, '0')}</small></div>
                   <small className="project-number">0{index + 1}</small>
                   <span className="project-view">VIEW PROJECT <ArrowUpRight size={13} /></span>
                 </a>
@@ -242,7 +232,7 @@ function App() {
           <div className="section-head reveal"><small>04 / &nbsp; WHERE I'VE CONTRIBUTED</small><h2>Experience in <span>practice.</span></h2></div>
           <div className="experience-grid">
             <article className="reveal"><small>APPRENTICESHIP · 1 YEAR</small><h3>MSEDCL</h3><b>IT Team · Thane</b><p>Contributed to mobile application development, including work on renewable energy initiatives using React Native.</p></article>
-            <article className="reveal"><small>PROFESSIONAL EXPERIENCE</small><h3>M.M.M Enterprises</h3><b>Business & Operations Systems</b><p>Worked on employee salary, invoice claims, purchase order summaries, Professional Tax entries, compliance and consumption reports.</p></article>
+            <article className="resume-card reveal"><small>CURRICULUM VITAE</small><h3>Resume</h3><p>View or download my resume to explore my skills, projects, education and experience.</p><a className="resume-button" href="https://drive.google.com/uc?export=download&id=1XEGX-1aEESPIU53GPPK7zgMJYi9JHyo_" target="_blank" rel="noreferrer">Click <Download size={15} /></a></article>
           </div>
         </section>
 
